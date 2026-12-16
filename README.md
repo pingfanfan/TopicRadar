@@ -55,3 +55,5 @@ node radar.cjs live "Claude Code" "AI Agent" --quota-checked --hot
 ## 许可
 
 原创代码和说明采用 [MIT](LICENSE)。原帖、平台标识与截图中的第三方内容归各自权利人。请遵守数据来源的使用条款。欢迎提交不含密钥、私人记录的改进建议和新词表。
+
+**[多源搜索示例和使用方法](docs/deepseek-example.md)** · 免密钥查 Hacker News 和 GitHub，授权后可同时查知乎搜索和热榜。
