@@ -1,0 +1,32 @@
+[
+  {
+    "src": "YouTube",
+    "url": "https://www.youtube.com/watch?v=AOfogJZ70OQ",
+    "title": "30 分钟 Claude Code 入门教程"
+  },
+  {
+    "src": "X",
+    "url": "https://x.com/AnthropicAI/status/2024210048516575324",
+    "title": "Anthropic 讨论 Claude Code 在复杂任务里主动停下来提问，如何让人监督。"
+  },
+  {
+    "src": "Reddit",
+    "url": "https://www.reddit.com/r/claude/comments/1yjrhk5/3800_merged_prs_in_nine_weeks_with_parallel/",
+    "title": "发帖人自述用并行 Claude Agent 在九周内合并 3800 个 PR，认为写代码相对容易。"
+  },
+  {
+    "src": "知乎",
+    "url": "https://www.zhihu.com/question/2113717825311462390",
+    "title": "如果年底重新介绍工作，和一年前有哪些不同？"
+  },
+  {
+    "src": "知乎",
+    "url": "https://www.zhihu.com/question/1979245388159537776",
+    "title": "AI Agent 入门有哪些学习路线？"
+  },
+  {
+    "src": "知乎",
+    "url": "https://www.zhihu.com/question/2077824745517617230",
+    "title": "AI Agent 的长程任务靠模型，还是记忆、规划和反馈机制？"
+  }
+]
