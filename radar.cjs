@@ -1,5 +1,5 @@
 "use strict";
-const m = require("./monid.cjs");
+
 const rules = [
   [
     "协作与反馈",
@@ -51,27 +51,7 @@ function compare(rows) {
   }
   return { pairs, unmatched: rows.filter((r) => !used.has(r.url)) };
 }
-async function foreign(key, src, term) {
-  const route = {
-    provider: "sft",
-    endpoint: "/free/" + src.toLowerCase() + "/search",
-  };
-  const j = await m.gateway(key, "inspect", route);
-  if (
-    !m.free(j) ||
-    j.provider !== route.provider ||
-    j.endpoint !== route.endpoint
-  )
-    throw Error();
-  const template = m.guess(j, 0),
-    raw = JSON.stringify(template);
-  if (!raw.includes("{term}") || raw.includes("请填写")) throw Error();
-  const reply = await m.execute(key, { ...route, template }, { term });
-  return m
-    .normalize(reply.output, src, term)
-    .slice(0, 10)
-    .map(({ title, url }) => ({ src, title, url }));
-}
+const { searchSocial } = require("./social.cjs");
 async function zh(token, term, hot) {
   const url = new URL(
     "https://developer.zhihu.com/api/v1/content/" +
@@ -171,11 +151,11 @@ async function main(args) {
   if (failed.length)
     throw Error("知乎搜索失败，检查网络、密钥、权限及剩余限免次数。已停止。");
   if (opt) await take("知乎热榜", () => zh(z, cn, true));
-  await Promise.all(
-    ["Reddit", "YouTube", "TikTok", "X"].map((s) =>
-      take(s, () => foreign(k, s, en)),
-    ),
-  );
+  const social = await searchSocial({term:en,key:k,limit:4});
+  for (const group of social.groups) {
+    if (group.error) failed.push(group.name);
+    else await take(group.name, async()=>group.rows);
+  }
   return {
     mode: "实时查询",
     at: new Date().toISOString(),

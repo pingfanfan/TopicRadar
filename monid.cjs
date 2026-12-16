@@ -21,18 +21,15 @@ async function gateway(key, path, data) {
     signal: AbortSignal.timeout(path === "run" ? 120000 : 26000),
   });
   let j = await r.json().catch(() => ({}));
-  if (!r.ok)
-    throw Error(
-      "Monid " + r.status + " " + (j.errorCode || "请检查授权、额度或参数"),
-    );
+  if (!r.ok || j.errorCode) throw Error("Monid HTTP " + r.status + "，请检查授权或额度");
   return j;
 }
 function free(j) {
   let p = j.price;
   if (
-    !j.tags?.includes("free") ||
+    !Array.isArray(j.tags) || !j.tags.includes("free") ||
     !p ||
-    /meter|result|tier|usage|unit|token|dynamic|duration/i.test(p.type)
+    !/^(free|flat|flat_fee|fixed|fixed_price|per_call|per_request)$/i.test(p.type)
   )
     return false;
   let zero = (z) =>
@@ -95,6 +92,7 @@ async function execute(key, c, vars) {
   )
     throw Error("无法确认固定零价，已拦截");
   let input = fill(c.template, vars);
+  require("./quota.cjs").reserve();
   let r = await gateway(key, "run", { ...route, input, maxCost: 0 });
   for (
     let i = 0;
@@ -111,7 +109,7 @@ async function execute(key, c, vars) {
     r.providerResponse?.httpStatus >= 300 ||
     r.output == null
   )
-    throw Error(r.status + " · 无可用结果");
+    throw Error("请求没有完成，停止后续调用");
   return r;
 }
 function objects(root) {

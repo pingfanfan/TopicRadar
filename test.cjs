@@ -1,3 +1,6 @@
+const scratch = require("node:fs").mkdtempSync(require("node:path").join(require("node:os").tmpdir(),"radar-test-"));
+process.env.HOME=process.env.USERPROFILE=scratch;
+process.on("exit",()=>require("node:fs").rmSync(scratch,{recursive:true,force:true}));
 const assert = require("node:assert/strict"),
   { main } = require("./radar.cjs");
 (async () => {

@@ -4,6 +4,14 @@
 
 **[下载源码 ZIP](https://github.com/pingfanfan/TopicRadar/archive/refs/heads/main.zip)　·　[实测过程与两张截图](docs/experiment.md)　·　[查看离线输出](docs/result.json)　·　[Agent 指令](SKILL.md)**
 
+## 只想搜海外资料？
+
+[用自己的 Monid 密钥查一个或多个平台](docs/monid.md)，无需知乎授权。支持 CLI 和 Node 函数。默认最多提交 1 个搜索任务，支持自设 0–4 次上限。先用下面的命令离线试一下。
+
+```sh
+node social.cjs "DeepSeek V4.1 1214" 0
+```
+
 ## 先看看它能找到什么
 
 | 海外线索 | 知乎问题 | 留给作者的一问 |
